@@ -33,12 +33,12 @@
     "@iconify-json/radix-icons": "1.2.6",
     "@yeger/vue-masonry-wall": "6.1.5",
     "astro-expressive-code": "0.44.4",
-    "astro-mermaid": "2.2.1",
+    "astro-mermaid": "2.2.2",
     "baklavajs": "2.8.1",
     "bidc": "0.0.4",
     "comlink": "4.4.2",
     "date-fns": "4.4.0",
-    "exifreader": "4.57.0",
+    "exifreader": "4.58.0",
     "leaflet": "1.9.4",
     "mermaid": "12.4.1",
     "react-leaflet": "5.0.0",
@@ -80,11 +80,11 @@
     "hastscript": "9.0.3",
     "html-escaper": "3.0.3",
     "husky": "9.1.7",
-    "lighthouse": "13.7.0",
-    "lint-staged": "17.6.3",
+    "lighthouse": "13.8.0",
+    "lint-staged": "17.7.0",
     "mdast-util-to-string": "4.0.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "playwright-lighthouse": "4.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -95,12 +95,12 @@
     "sharp": "0.35.6",
     "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
-    "turbo": "2.11.13",
+    "turbo": "2.11.14",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vite-plugin-comlink": "5.3.0",
-    "vue": "3.5.46",
-    "vue-tsc": "3.3.14"
+    "vue": "3.5.47",
+    "vue-tsc": "3.4.1"
   },
   "lint-staged": {
     "*": "oxfmt --no-error-on-unmatched-pattern"
@@ -108,7 +108,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.26.0",
+      "version": "12.29.0",
       "onFail": "download"
     },
     "runtime": {
