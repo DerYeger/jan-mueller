@@ -44,6 +44,7 @@ Still, waiting almost 6 minutes to validate a change is not ideal for a fast dev
 
 ```mermaid
 flowchart TB
+  accTitle: mount component tree
   T([mount]) -- render --> P(Parent)
 
   P -- render --> C1(Child A)
@@ -66,6 +67,7 @@ Our (local) `test` phase was taking around 100 seconds (sum of all workers), but
 
 ```mermaid
 flowchart TB
+  accTitle: shallowMount component tree
   T([shallowMount]) -- render --> P(Parent)
 
   P -. import .-> C1(Child A)
@@ -97,6 +99,7 @@ This would break the chains of imports and significantly reduce the time spent o
 
 ```mermaid
 flowchart TB
+  accTitle: fastMount component tree
   T([fastMount]) -- render --> P(Parent)
 
   P -- render --> S1[[Stub A]]

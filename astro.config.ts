@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import { unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
@@ -53,6 +55,14 @@ export default defineConfig({
     robotsTxt(),
   ],
   vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^mermaid$/,
+          replacement: fileURLToPath(new URL('./src/utils/mermaid.ts', import.meta.url)),
+        },
+      ],
+    },
     plugins: [comlink(), tailwindcss()],
     worker: {
       plugins: () => [comlink()],
