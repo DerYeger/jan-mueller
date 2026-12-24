@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets'
 import { cn } from '@components/ui/cn'
+import { Image } from 'astro:assets'
 
 export type Location = `${string}, ${string}`
 
@@ -20,7 +20,9 @@ const { src, alt, location } = photo
 ---
 
 <div
-  class={cn(`photo absolute inset-0 transition-opacity duration-1000 data-[active='true']:z-10 data-[active='false']:opacity-0`)}
+  class={cn(
+    `photo absolute inset-0 transition-opacity duration-1000 data-[active='false']:opacity-0 data-[active='true']:z-10`,
+  )}
   data-active={initial ? 'true' : 'false'}
 >
   <Image
@@ -35,10 +37,8 @@ const { src, alt, location } = photo
   />
   <div
     aria-hidden="true"
-    class="absolute inset-x-3 bottom-2 transition-opacity opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 duration-500"
+    class="absolute inset-x-3 bottom-2 opacity-0 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100"
   >
-    <div class="bg-glass rounded-3xl px-2 py-1 text-center text-xs">
-      {location}
-    </div>
+    <div class="rounded-3xl bg-glass px-2 py-1 text-center text-xs">{location}</div>
   </div>
 </div>

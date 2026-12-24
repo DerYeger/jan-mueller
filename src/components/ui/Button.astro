@@ -1,9 +1,7 @@
 ---
 import { cn } from '@components/ui/cn'
 
-interface Props extends astroHTML.JSX.ButtonHTMLAttributes {
-
-}
+interface Props extends astroHTML.JSX.ButtonHTMLAttributes {}
 
 const { class: className, ...props } = Astro.props
 ---
@@ -11,14 +9,15 @@ const { class: className, ...props } = Astro.props
 <button
   type="button"
   class={cn(
-  'select-none rounded-sm min-w-16',
-    'px-2 transition-colors border border-transparent',
+    'min-w-16 rounded-sm select-none',
+    'border border-transparent px-2 transition-colors',
     'bg-neutral-900 text-white focus:bg-neutral-700 active:bg-neutral-800',
     'dark:bg-neutral-100 dark:text-black dark:focus:bg-neutral-300 dark:active:bg-neutral-200',
-    'disabled:bg-disabled disabled:border-medium disabled:text-lighter dark:disabled:bg-disabled',
+    'disabled:border-medium disabled:bg-disabled disabled:text-lighter dark:disabled:bg-disabled',
     'touch-manipulation focus-visible:focus-ring',
     className,
   )}
-  {...props}>
+  {...props}
+>
   <slot />
 </button>

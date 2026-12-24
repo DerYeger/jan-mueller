@@ -17,19 +17,20 @@ const { class: extraClasses = '', sublinks, floating = false, showThemeToggle = 
 
 <header
   class={cn(
-    'border-medium bg-glass sticky top-0 z-50 flex items-center gap-4 px-4 py-2',
-    'max-xxs:overflow-x-auto no-scrollbar',
+    'sticky top-0 z-50 flex items-center gap-4 border-medium bg-glass px-4 py-2',
+    'no-scrollbar max-xxs:overflow-x-auto',
     !floating && 'border-b',
-    floating && 'top-4 max-w-full sm:min-w-sm sm:w-fit mx-2 sm:mx-auto rounded-lg shadow-lg border',
+    floating && 'top-4 mx-2 max-w-full rounded-lg border shadow-lg sm:mx-auto sm:w-fit sm:min-w-sm',
     sublinks && 'with-sublinks flex-col',
     extraClasses,
   )}
 >
-  <div class={cn('flex max-xxs:justify-center justify-between items-center w-full')}>
+  <div class={cn('flex w-full items-center justify-between max-xxs:justify-center')}>
     <Navigation links={mainLinks} label="Main navigation" />
-    {showThemeToggle ? <ThemeToggle class="sm:ml-8 max-xxs:hidden" /> : null}
+    {showThemeToggle ? <ThemeToggle class="max-xxs:hidden sm:ml-8" /> : null}
   </div>
-  {sublinks ? (<div class={cn('pb-1.5 -mb-1.5 w-fit max-xxs:ml-auto mr-auto')}>
+  {sublinks ? (
+    <div class={cn('mr-auto -mb-1.5 w-fit pb-1.5 max-xxs:ml-auto')}>
       <Navigation links={sublinks} isSub label="Sub navigation" />
     </div>
   ) : null}

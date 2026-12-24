@@ -6,17 +6,17 @@ import NavigationIndicator from '@components/NavigationIndicator.astro'
 ---
 
 <!doctype html>
-<html lang="en" class="dark overscroll-none h-dvh">
+<html lang="en" class="dark h-dvh overscroll-none">
   <head>
     <BaseHead loadTheme={false} />
   </head>
-  <body class="relative h-full max-w-full overflow-x-hidden select-none bg-[#1e2430]">
+  <body class="relative h-full max-w-full overflow-x-hidden bg-[#1e2430] select-none">
     <Header
       class="border-transparent bg-transparent backdrop-filter-none!"
       floating={false}
       showThemeToggle={false}
     />
-    <main class="absolute inset-x-0 bottom-0 top-[calc(var(--header-height)-1px)] h-[calc(100%-var(--header-height)+1px)]">
+    <main class="absolute inset-x-0 top-[calc(var(--header-height)-1px)] bottom-0 h-[calc(100%-var(--header-height)+1px)]">
       <VectorNodesComponent client:only="vue" />
     </main>
   </body>

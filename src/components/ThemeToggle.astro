@@ -1,6 +1,6 @@
 ---
-import { Icon } from 'astro-icon/components'
 import { cn } from '@components/ui/cn'
+import { Icon } from 'astro-icon/components'
 
 interface Props {
   class?: string
@@ -10,24 +10,24 @@ const { class: className } = Astro.props as Props
 ---
 
 <button
-  id='theme-toggle'
+  id="theme-toggle"
   class={cn(
-    'relative size-7 text-lighter hocus:text-strong transition-colors flex items-center translate-z-0 touch-manipulation focus-visible:focus-ring rounded-full',
+    'relative flex size-7 translate-z-0 touch-manipulation items-center rounded-full text-lighter transition-colors focus-visible:focus-ring hocus:text-strong',
     className,
   )}
-  aria-label='Toggle theme'
-  title='Toggle dark/light mode'
-  type='button'
+  aria-label="Toggle theme"
+  title="Toggle dark/light mode"
+  type="button"
 >
   <Icon
-    aria-hidden='true'
-    name='akar-icons:sun'
-    class='size-5 absolute inset-1 opacity-100 dark:opacity-0 transition-opacity'
+    aria-hidden="true"
+    name="akar-icons:sun"
+    class="absolute inset-1 size-5 opacity-100 transition-opacity dark:opacity-0"
   />
   <Icon
-    aria-hidden='true'
-    name='akar-icons:moon'
-    class='size-5 absolute inset-1 opacity-0 dark:opacity-100 transition-opacity'
+    aria-hidden="true"
+    name="akar-icons:moon"
+    class="absolute inset-1 size-5 opacity-0 transition-opacity dark:opacity-100"
   />
 </button>
 

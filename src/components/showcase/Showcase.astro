@@ -12,7 +12,10 @@ const { name, class: extraClasses = '', link } = Astro.props
 ---
 
 <div
-  class={cn('showcase card group relative flex size-full flex-col justify-between gap-6 overflow-hidden p-6 select-text', extraClasses)}
+  class={cn(
+    'showcase card group relative flex size-full flex-col justify-between gap-6 overflow-hidden p-6 select-text',
+    extraClasses,
+  )}
   role="listitem"
   aria-label={`${name} showcase`}
 >

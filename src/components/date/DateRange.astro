@@ -17,9 +17,5 @@ const isIdentical = !!endDate && formatDate(startDate, format) === formatDate(en
   <DateComponent date={startDate} format={format} />
   {isIdentical ? null : ' – '}
   {!endDate ? 'Today' : null}
-  {
-    endDate && !isIdentical ? (
-      <DateComponent date={endDate} format={format} />
-    ) : null
-  }
+  {endDate && !isIdentical ? <DateComponent date={endDate} format={format} /> : null}
 </span>

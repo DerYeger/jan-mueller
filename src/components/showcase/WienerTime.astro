@@ -5,20 +5,21 @@ import ShowcaseTitle from '@components/showcase/ShowcaseTitle.astro'
 
 const name = 'WienerTime'
 
-const { default: wienerLinien } = await import(
-  `@assets/projects/WienerLinien.svg?raw`
-)
+const { default: wienerLinien } = await import(`@assets/projects/WienerLinien.svg?raw`)
 ---
 
 <Showcase name={name} link="https://wiener-time.vercel.app">
   <div>
     <ShowcaseTitle>{name}</ShowcaseTitle>
     <ShowcaseDescription>
-      A Next.js web app for <mark>real-time traffic data</mark> of Wiener Linien's
-      public transportation monitors.
+      A Next.js web app for <mark>real-time traffic data</mark> of Wiener Linien's public
+      transportation monitors.
     </ShowcaseDescription>
   </div>
-  <div aria-hidden="true" class="max-h-64 grow p-6 opacity-75 translate-z-0 dark:opacity-90 dark:brightness-125 sm:max-md:p-0">
+  <div
+    aria-hidden="true"
+    class="max-h-64 grow translate-z-0 p-6 opacity-75 sm:max-md:p-0 dark:opacity-90 dark:brightness-125"
+  >
     <Fragment set:html={wienerLinien} />
   </div>
 </Showcase>

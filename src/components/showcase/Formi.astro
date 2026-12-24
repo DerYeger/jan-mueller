@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets'
-
 import Showcase from '@components/showcase/Showcase.astro'
 import ShowcaseDescription from '@components/showcase/ShowcaseDescription.astro'
 import ShowcaseTitle from '@components/showcase/ShowcaseTitle.astro'
+import { Image } from 'astro:assets'
 
 const first = await import('@assets/projects/formi-first.webp')
 const second = await import('@assets/projects/formi-second.webp')
@@ -19,15 +18,24 @@ const name = 'Formi'
   <div>
     <ShowcaseTitle>{name}</ShowcaseTitle>
     <ShowcaseDescription>
-      <mark>First-order-logic model checking</mark> with interactive graph visualization,
-      real-time validation, and textual input.
+      <mark>First-order-logic model checking</mark> with interactive graph visualization, real-time
+      validation, and textual input.
     </ShowcaseDescription>
     <ShowcaseDescription>
-      Formi is a purely <mark>client-side re-implementation</mark> of my bachelor thesis.
-      The model checker and parser are published via the <a href="https://github.com/DerYeger/yeger/tree/main/packages/fol" target="_blank" rel="noreferrer" class="anchor-blue anchor-text">@yeger/fol</a> package.
+      Formi is a purely <mark>client-side re-implementation</mark> of my bachelor thesis. The model
+      checker and parser are published via the{' '}
+      <a
+        href="https://github.com/DerYeger/yeger/tree/main/packages/fol"
+        target="_blank"
+        rel="noreferrer"
+        class="anchor-blue anchor-text"
+      >
+        @yeger/fol
+      </a>{' '}
+      package.
     </ShowcaseDescription>
   </div>
-  <div aria-hidden="true" class="relative self-center size-36 my-8 scale-150 xl:scale-200">
+  <div aria-hidden="true" class="relative my-8 size-36 scale-150 self-center xl:scale-200">
     <Image
       src={first.default}
       alt="Formi Logo"
@@ -36,7 +44,7 @@ const name = 'Formi'
       layout="full-width"
       format="webp"
       loading="lazy"
-      class="drop-shadow-sharp absolute inset-0 -ml-4 -mt-4"
+      class="drop-shadow-sharp absolute inset-0 -mt-4 -ml-4"
     />
     <Image
       src={second.default}
@@ -46,36 +54,36 @@ const name = 'Formi'
       layout="full-width"
       format="webp"
       loading="lazy"
-      class="absolute inset-0 ml-4 mt-4 not-last-of-type:drop-shadow-xl"
+      class="absolute inset-0 mt-4 ml-4 not-last-of-type:drop-shadow-xl"
     />
   </div>
 </Showcase>
 
 <script>
-function initialize() {
-  const durations = ['duration-500', 'duration-700']
-  const animationClasses = ['translate-x-[1000%]']
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const images = [...entry.target.getElementsByTagName('img')]
-        if (!entry.isIntersecting) {
-          images.forEach((image) => image.classList.add(...animationClasses))
-          return
-        }
-        observer.unobserve(entry.target)
-        images.forEach((image, index) => {
-          image.classList.add('transition-transform', durations[index % 2])
-          image.classList.remove(...animationClasses)
+  function initialize() {
+    const durations = ['duration-500', 'duration-700']
+    const animationClasses = ['translate-x-[1000%]']
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const images = [...entry.target.getElementsByTagName('img')]
+          if (!entry.isIntersecting) {
+            images.forEach((image) => image.classList.add(...animationClasses))
+            return
+          }
+          observer.unobserve(entry.target)
+          images.forEach((image, index) => {
+            image.classList.add('transition-transform', durations[index % 2])
+            image.classList.remove(...animationClasses)
+          })
         })
-      })
-    },
-    { threshold: 0.5 },
-  )
+      },
+      { threshold: 0.5 },
+    )
 
-  const formiContainers = [...document.getElementsByClassName('formi')]
-  formiContainers.forEach((logo) => observer.observe(logo))
-}
+    const formiContainers = [...document.getElementsByClassName('formi')]
+    formiContainers.forEach((logo) => observer.observe(logo))
+  }
 
-window.addEventListener('load', initialize, { once: true })
+  window.addEventListener('load', initialize, { once: true })
 </script>

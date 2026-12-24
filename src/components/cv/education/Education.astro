@@ -35,13 +35,11 @@ const education: Education[] = [
 ---
 
 <CVList id="education" title="Education">
-  <ol aria-label="Education timeline" class="flex flex-col md:flex-row gap-16">
-    {
-      education.map((entry) => (
-        <li class="flex-1">
-          <EducationEntry education={entry} />
-        </li>
-      ))
-    }
+  <ol aria-label="Education timeline" class="flex flex-col gap-16 md:flex-row">
+    {education.map((entry) => (
+      <li class="flex-1">
+        <EducationEntry education={entry} />
+      </li>
+    ))}
   </ol>
 </CVList>

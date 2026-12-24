@@ -78,8 +78,7 @@ const experience: Experience[] = [
       },
       {
         title: 'Tutor',
-        description:
-          'Automative EE Systems and Fundamentals of Electrical Engineering',
+        description: 'Automative EE Systems and Fundamentals of Electrical Engineering',
         startDate: '2017-11-01',
         endDate: '2018-03-03',
       },
@@ -99,22 +98,18 @@ const experience: Experience[] = [
       },
     ],
   },
-].sort((a, b) =>
-  b.roles.at(-1)!.startDate.localeCompare(a.roles.at(-1)!.startDate),
-)
+].sort((a, b) => b.roles.at(-1)!.startDate.localeCompare(a.roles.at(-1)!.startDate))
 ---
 
-<CVList id='experience' title='Experience'>
+<CVList id="experience" title="Experience">
   <ol
-    aria-label='Experience timeline'
-    class='flex flex-col md:max-w-64 md:whitespace-nowrap gap-16 md:mx-auto text-pretty'
+    aria-label="Experience timeline"
+    class="flex flex-col gap-16 text-pretty md:mx-auto md:max-w-64 md:whitespace-nowrap"
   >
-    {
-      experience.map((entry) => (
-        <li>
-          <ExperienceEntry experience={entry} />
-        </li>
-      ))
-    }
+    {experience.map((entry) => (
+      <li>
+        <ExperienceEntry experience={entry} />
+      </li>
+    ))}
   </ol>
 </CVList>

@@ -3,26 +3,15 @@ import Showcase from '@components/showcase/Showcase.astro'
 ---
 
 <!-- TODO: Add plants -->
-<Showcase name="ants" class="rounded-xs bg-none bg-neutral-200 dark:bg-neutral-500 p-0">
+<Showcase name="ants" class="rounded-xs bg-neutral-200 bg-none p-0 dark:bg-neutral-500">
   <div class="relative h-full">
-    <div
-      class="ant-container absolute inset-x-2 bottom-2 top-[35%] bg-linear-to-t from-neutral-800 to-yellow-900"
-    >
-    </div>
+    <div class="ant-container absolute inset-x-2 top-[35%] bottom-2 bg-linear-to-t from-neutral-800 to-yellow-900"></div>
     <div class="absolute inset-x-0 top-0 h-1 bg-neutral-400"></div>
-    <div
-      class="absolute inset-y-0 left-0 w-2 bg-linear-to-t from-black to-neutral-800"
-    >
-    </div>
-    <div
-      class="absolute inset-y-0 right-0 w-2 bg-linear-to-t from-black to-neutral-800"
-    >
-    </div>
+    <div class="absolute inset-y-0 left-0 w-2 bg-linear-to-t from-black to-neutral-800"></div>
+    <div class="absolute inset-y-0 right-0 w-2 bg-linear-to-t from-black to-neutral-800"></div>
     <div class="absolute inset-x-0 bottom-0 h-2 bg-black"></div>
     <div class="noisy absolute inset-0 opacity-75"></div>
-    <div
-      class="text-black absolute bottom-4 right-4 z-10 rounded-sm bg-linear-to-tr from-neutral-400 to-neutral-100 p-1 text-[0.4rem] outline-solid outline-1 outline-neutral-400"
-    >
+    <div class="absolute right-4 bottom-4 z-10 rounded-sm bg-linear-to-tr from-neutral-400 to-neutral-100 p-1 text-[0.4rem] text-black outline-1 outline-neutral-400 outline-solid">
       <span class="text-bold uppercase">Ants</span>
     </div>
   </div>

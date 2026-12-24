@@ -1,15 +1,13 @@
 ---
-import { Icon } from 'astro-icon/components'
-
 import Showcase from '@components/showcase/Showcase.astro'
 import ShowcaseDescription from '@components/showcase/ShowcaseDescription.astro'
 import ShowcaseTitle from '@components/showcase/ShowcaseTitle.astro'
 import { cn } from '@components/ui/cn'
+import { Icon } from 'astro-icon/components'
 
 const name = 'Apollo'
 
-type Star =
-  `top-${number} right-${number} w-${number} [animation-delay:${number}ms]!`
+type Star = `top-${number} right-${number} w-${number} [animation-delay:${number}ms]!`
 const stars: Star[] = [
   'top-4 right-7 w-4 [animation-delay:0ms]!',
   'top-10 right-12 w-3 [animation-delay:200ms]!',
@@ -27,25 +25,26 @@ const { default: earth } = await import(`@assets/projects/Earth.svg?raw`)
 <Showcase
   name={name}
   link="https://apollo.janmueller.dev"
-  class="apollo bg-linear-to-tr dark dark:from-slate-900 dark:to-violet-900 transition-all"
+  class="apollo dark bg-linear-to-tr transition-all dark:from-slate-900 dark:to-violet-900"
 >
-  {
-    stars.map((star) => (
-      <Icon
-        class={cn('absolute text-yellow-500 transition-transform duration-500 group-hover:-translate-x-2 group-hover:translate-y-1 group-hover:scale-50 motion-safe:animate-[pulse_2000ms_ease-in-out_infinite]', star)}
-        name="mdi:star"
-        aria-hidden="true"
-      />
-    ))
-  }
+  {stars.map((star) => (
+    <Icon
+      class={cn(
+        'absolute text-yellow-500 transition-transform duration-500 group-hover:-translate-x-2 group-hover:translate-y-1 group-hover:scale-50 motion-safe:animate-[pulse_2000ms_ease-in-out_infinite]',
+        star,
+      )}
+      name="mdi:star"
+      aria-hidden="true"
+    />
+  ))}
   <div
-    class="absolute -bottom-6 -left-6 size-24 transition-transform duration-500 group-hover:-translate-y-4 group-hover:translate-x-28 group-hover:scale-50"
+    class="absolute -bottom-6 -left-6 size-24 transition-transform duration-500 group-hover:translate-x-28 group-hover:-translate-y-4 group-hover:scale-50"
     aria-hidden="true"
   >
     <Fragment set:html={moon} />
   </div>
   <div
-    class="absolute -bottom-12 -left-24 size-24 brightness-125 transition-transform duration-500 group-hover:-translate-y-6 group-hover:translate-x-24"
+    class="absolute -bottom-12 -left-24 size-24 brightness-125 transition-transform duration-500 group-hover:translate-x-24 group-hover:-translate-y-6"
     aria-hidden="true"
   >
     <Fragment set:html={earth} />
@@ -53,8 +52,8 @@ const { default: earth } = await import(`@assets/projects/Earth.svg?raw`)
   <div>
     <ShowcaseTitle>{name} 🚀</ShowcaseTitle>
     <ShowcaseDescription>
-      A <mark>graph-based first-order-logic model checker</mark> and the result of
-      my <mark>bachelor thesis</mark>.
+      A <mark>graph-based first-order-logic model checker</mark> and the result of my{' '}
+      <mark>bachelor thesis</mark>.
     </ShowcaseDescription>
   </div>
 </Showcase>

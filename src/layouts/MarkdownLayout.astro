@@ -13,15 +13,17 @@ export interface Props {
 }
 
 const {
-  content: {
-    title,
-  },
+  content: { title },
 } = Astro.props as Props
 ---
 
 <MainLayout title={title}>
-  <article class="container prose prose-neutral prose-a:text-medium prose-a:hocus:text-light dark:prose-invert mx-auto px-4 py-8">
-    {title && <Heading level={1} id={getElementId(title)} alwaysVisible>{title}</Heading>}
+  <article class="container mx-auto prose px-4 py-8 prose-neutral dark:prose-invert prose-a:text-medium prose-a:hocus:text-light">
+    {title && (
+      <Heading level={1} id={getElementId(title)} alwaysVisible>
+        {title}
+      </Heading>
+    )}
     <slot />
   </article>
 </MainLayout>

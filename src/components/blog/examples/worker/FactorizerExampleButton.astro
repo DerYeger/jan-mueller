@@ -12,7 +12,9 @@ interface Props {
 const { id, value, text, type } = Astro.props
 ---
 
-<ExampleButton id={`factorize-${id}-${value}`} data-target={id} type={type}>{text}</ExampleButton>
+<ExampleButton id={`factorize-${id}-${value}`} data-target={id} type={type}>
+  {text}
+</ExampleButton>
 <script is:inline define:vars={{ id, value }}>
   const button = document.getElementById(`factorize-${id}-${value}`)
   button.addEventListener('click', () => {

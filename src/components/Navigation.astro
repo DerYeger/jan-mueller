@@ -12,8 +12,14 @@ interface Props {
 const { links, label, isSub = false } = Astro.props
 ---
 
-<nav aria-label={label} class={cn('nav-with-indicator flex flex-0 w-full justify-evenly relative')}>
-  <div style="opacity: 0;" class={cn('nav-indicator [--offset:8px] min-xxs:[--offset:16px] transition-all duration-150 absolute -bottom-2 max-xxs:left-1 left-2 h-[3px] bg-current pointer-events-none z-10')} aria-hidden="true"></div>
+<nav aria-label={label} class={cn('nav-with-indicator relative flex w-full flex-0 justify-evenly')}>
+  <div
+    style="opacity: 0"
+    class={cn(
+      'nav-indicator pointer-events-none absolute -bottom-2 left-2 z-10 h-[3px] bg-current transition-all duration-150 [--offset:8px] max-xxs:left-1 min-xxs:[--offset:16px]',
+    )}
+    aria-hidden="true"
+  ></div>
   {links.map((link, index) => (
     <HeaderLink
       href={link.href}

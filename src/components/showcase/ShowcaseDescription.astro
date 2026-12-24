@@ -9,7 +9,10 @@ const props = Astro.props
 ---
 
 <p
-  class={cn('mt-6 showcase-animate max-w-none text-pretty grow text-sm font-semibold leading-8 text-light md:text-base', props.class)}
+  class={cn(
+    'showcase-animate mt-6 max-w-none grow text-sm leading-8 font-semibold text-pretty text-light md:text-base',
+    props.class,
+  )}
 >
   <slot />
 </p>

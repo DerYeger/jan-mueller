@@ -7,6 +7,7 @@ interface Props {
 
 const props = Astro.props
 ---
-<h2 class={cn('showcase-animate text-xl title md:text-2xl', props.class)}>
+
+<h2 class={cn('showcase-animate title text-xl md:text-2xl', props.class)}>
   <slot />
 </h2>

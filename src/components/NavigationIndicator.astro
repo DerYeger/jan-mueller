@@ -24,11 +24,11 @@
       }
 
       const removeIndicatorFromLink = () => {
-         if (activeLink) {
-            moveIndicatorToLink(activeLink)
-          } else {
-            indicator.style.opacity = '0'
-          }
+        if (activeLink) {
+          moveIndicatorToLink(activeLink)
+        } else {
+          indicator.style.opacity = '0'
+        }
       }
 
       if (activeLink) {
@@ -40,7 +40,7 @@
       const indicatorGainEvents = ['focusin', 'mouseenter']
       links.forEach((link) => {
         indicatorGainEvents.forEach((event) =>
-          link.addEventListener(event, () => moveIndicatorToLink(link))
+          link.addEventListener(event, () => moveIndicatorToLink(link)),
         )
         link.addEventListener('focusout', removeIndicatorFromLink)
       })
@@ -56,5 +56,5 @@
     })
   }
 
-window.addEventListener('load', initialize, { once: true })
+  window.addEventListener('load', initialize, { once: true })
 </script>

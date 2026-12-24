@@ -10,7 +10,10 @@ const { class: className, placeholder, ...props } = Astro.props
 ---
 
 <input
-  class={cn('select-none grow bg-base rounded-sm border border-medium px-2 py-1 text-base disabled:bg-disabled disabled:text-lighter transition-colors focus-visible:focus-ring', className)}
+  class={cn(
+    'grow rounded-sm border border-medium bg-base px-2 py-1 text-base transition-colors select-none focus-visible:focus-ring disabled:bg-disabled disabled:text-lighter',
+    className,
+  )}
   placeholder={placeholder ? `${placeholder}…` : undefined}
   {...props}
- />
+/>

@@ -7,10 +7,18 @@ import Input from '@components/ui/Input.astro'
 <div role="group" class="flex flex-col gap-2 rounded-sm border border-medium p-2">
   <div class="font-bold select-none">Worker Benchmark</div>
   <div class="flex flex-wrap gap-2">
-    <Input type="number" id="benchmark-size-input" placeholder="Array size" inputmode="numeric" autocomplete="off" />
+    <Input
+      type="number"
+      id="benchmark-size-input"
+      placeholder="Array size"
+      inputmode="numeric"
+      autocomplete="off"
+    />
     <div class="flex items-center gap-1 text-sm">
       <Checkbox id="benchmark-reversed-checkbox" />
-      <label for="benchmark-reversed-checkbox" class="select-none">Reverse</label>
+      <label for="benchmark-reversed-checkbox" class="select-none">
+        Reverse
+      </label>
     </div>
     <Button id="benchmark-submit-button">Run</Button>
   </div>
@@ -24,34 +32,50 @@ import Input from '@components/ui/Input.astro'
     <tbody>
       <tr>
         <td class="w-2/3">Web Worker</td>
-        <td id="web-worker-time" class="w-1/3">-</td>
+        <td id="web-worker-time" class="w-1/3">
+          -
+        </td>
       </tr>
       <tr>
         <td class="w-2/3">Web Worker (transferred)</td>
-        <td id="web-worker-transfer-time" class="w-1/3">-</td>
+        <td id="web-worker-transfer-time" class="w-1/3">
+          -
+        </td>
       </tr>
       <tr>
         <td class="w-2/3">Comlink Worker</td>
-        <td id="comlink-worker-time" class="w-1/3">-</td>
+        <td id="comlink-worker-time" class="w-1/3">
+          -
+        </td>
       </tr>
       <tr>
         <td class="w-2/3">Comlink Worker (transferred)</td>
-        <td id="comlink-worker-transfer-time" class="w-1/3">-</td>
+        <td id="comlink-worker-transfer-time" class="w-1/3">
+          -
+        </td>
       </tr>
       <tr>
-        <td class="w-2/3"><code>bidc</code> Worker</td>
-        <td id="bidc-worker-time" class="w-1/3">-</td>
+        <td class="w-2/3">
+          <code>bidc</code> Worker
+        </td>
+        <td id="bidc-worker-time" class="w-1/3">
+          -
+        </td>
       </tr>
     </tbody>
   </table>
   <script>
-    import { createChannel } from "bidc"
-    import { transfer } from "comlink"
+    import { createChannel } from 'bidc'
+    import { transfer } from 'comlink'
 
     const sizeInput = document.getElementById('benchmark-size-input')! as HTMLInputElement
-    const reversedCheckbox = document.getElementById('benchmark-reversed-checkbox')! as HTMLInputElement
+    const reversedCheckbox = document.getElementById(
+      'benchmark-reversed-checkbox',
+    )! as HTMLInputElement
     const submitButton = document.getElementById('benchmark-submit-button')! as HTMLButtonElement
-    const exampleButtons = document.querySelectorAll(`button[data-target="benchmark"]`) as NodeListOf<HTMLButtonElement>
+    const exampleButtons = document.querySelectorAll(
+      `button[data-target="benchmark"]`,
+    ) as NodeListOf<HTMLButtonElement>
 
     sizeInput.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {
@@ -77,13 +101,19 @@ import Input from '@components/ui/Input.astro'
       })
     }
 
-    const arrayBuilder = new ComlinkWorker<typeof import('./arrayBuilder.ts')>(new URL('./arrayBuilder.ts', import.meta.url))
+    const arrayBuilder = new ComlinkWorker<typeof import('./arrayBuilder.ts')>(
+      new URL('./arrayBuilder.ts', import.meta.url),
+    )
 
     const worker = new Worker(new URL('./worker.ts', import.meta.url))
     const workerTransferred = new Worker(new URL('./workerTransferred.ts', import.meta.url))
-    const comlinkWorker = new ComlinkWorker<typeof import('./comlinkWorker.ts')>(new URL('./comlinkWorker.ts', import.meta.url))
-    const comlinkWorkerTransferred = new ComlinkWorker<typeof import('./comlinkWorkerTransferred.ts')>(new URL('./comlinkWorkerTransferred.ts', import.meta.url))
-    const bidcWorker = new Worker(new URL('./bidcWorker.ts', import.meta.url), { type: 'module'})
+    const comlinkWorker = new ComlinkWorker<typeof import('./comlinkWorker.ts')>(
+      new URL('./comlinkWorker.ts', import.meta.url),
+    )
+    const comlinkWorkerTransferred = new ComlinkWorker<
+      typeof import('./comlinkWorkerTransferred.ts')
+    >(new URL('./comlinkWorkerTransferred.ts', import.meta.url))
+    const bidcWorker = new Worker(new URL('./bidcWorker.ts', import.meta.url), { type: 'module' })
 
     const bidcChannel = createChannel(bidcWorker)
 
@@ -99,12 +129,15 @@ import Input from '@components/ui/Input.astro'
 
     const workerIds = Object.keys(workerToCell) as WorkerId[]
 
-    const workerLoadingAnimationTimeouts: Record<WorkerId, ReturnType<typeof setTimeout> | undefined> = {
+    const workerLoadingAnimationTimeouts: Record<
+      WorkerId,
+      ReturnType<typeof setTimeout> | undefined
+    > = {
       'web-worker': undefined,
       'web-worker-transfer': undefined,
       'comlink-worker': undefined,
       'comlink-worker-transfer': undefined,
-      'bidc-worker': undefined
+      'bidc-worker': undefined,
     }
 
     const workerCalls: Record<WorkerId, (data: number[]) => Promise<void>> = {
@@ -123,7 +156,11 @@ import Input from '@components/ui/Input.astro'
         return Promise.resolve()
       },
       'comlink-worker': async (data) => {
-        const result: { start: number, size: number } = await comlinkWorker.identity({ start: performance.now(), data, size: data.length })
+        const result: { start: number; size: number } = await comlinkWorker.identity({
+          start: performance.now(),
+          data,
+          size: data.length,
+        })
         showResult('comlink-worker', result.start, result.size)
       },
       'comlink-worker-transfer': async (data) => {
@@ -133,11 +170,13 @@ import Input from '@components/ui/Input.astro'
         for (let i = 0; i < data.length; i++) {
           view[i] = data[i]
         }
-        const result: { start: number, size: number } = await comlinkWorkerTransferred.identity(transfer({ start, data: buffer, size: data.length }, [buffer]))
+        const result: { start: number; size: number } = await comlinkWorkerTransferred.identity(
+          transfer({ start, data: buffer, size: data.length }, [buffer]),
+        )
         showResult('comlink-worker-transfer', result.start, result.size)
       },
-      'bidc-worker': (data) => bidcChannel.send({ start: performance.now(), data, size: data.length })
-
+      'bidc-worker': (data) =>
+        bidcChannel.send({ start: performance.now(), data, size: data.length }),
     }
 
     function getNextWorker(currentWorker: WorkerId | undefined): WorkerId | undefined {
@@ -163,7 +202,7 @@ import Input from '@components/ui/Input.astro'
       showResult('web-worker-transfer', event.data.start, event.data.size)
     }
 
-    bidcChannel.receive((data: { start: number, size: number }) => {
+    bidcChannel.receive((data: { start: number; size: number }) => {
       showResult('bidc-worker', data.start, data.size)
     })
 
@@ -173,7 +212,7 @@ import Input from '@components/ui/Input.astro'
         clearTimeout(loadingIndicatorTimeout)
       }
       workerLoadingAnimationTimeouts[id] = setTimeout(() => {
-        workerToCell[id]!.textContent = '.'.repeat(step % 3 + 1)
+        workerToCell[id]!.textContent = '.'.repeat((step % 3) + 1)
         updateLoadingIndicator(id, step + 1)
       }, 300)
     }

@@ -15,11 +15,13 @@ const isSub = typeof href === 'string' && Astro.url.pathname.startsWith(href)
 const isActive = isExact || (!exact && !isHome && isSub)
 ---
 
-<div class={cn('flex flex-1 relative items-center justify-center', first && '-ml-2', last && '-mr-2')}>
+<div
+  class={cn('relative flex flex-1 items-center justify-center', first && '-ml-2', last && '-mr-2')}
+>
   <a
     href={href}
     class={cn(
-      'inline-block font-bold no-underline max-xxs:px-3 px-5 py-2 -my-1 text-sm',
+      '-my-1 inline-block px-5 py-2 text-sm font-bold no-underline max-xxs:px-3',
       'hocus:text-strong',
       isActive ? 'active-link text-strong' : 'text-lighter',
     )}
@@ -27,6 +29,11 @@ const isActive = isExact || (!exact && !isHome && isSub)
     {...props}
   >
     <slot />
-    {isActive && <div class="absolute bg-current h-0.75 -bottom-2 max-xxs:left-1 left-2 max-xxs:right-1 right-2 pointer-events-none" aria-hidden="true" />}
+    {isActive && (
+      <div
+        class="pointer-events-none absolute right-2 -bottom-2 left-2 h-0.75 bg-current max-xxs:right-1 max-xxs:left-1"
+        aria-hidden="true"
+      />
+    )}
   </a>
 </div>

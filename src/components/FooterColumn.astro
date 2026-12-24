@@ -3,12 +3,10 @@ interface Props extends astroHTML.JSX.HTMLAttributes {
   title: string
 }
 
-const { title, role } = Astro.props as Props;
+const { title, role } = Astro.props as Props
 ---
 
-<div aria-label={title} role={role} class="flex flex-col flex-1 max-w-40 *:w-fit *:py-2">
-  <span class="font-bold mb-2">
-    {title}
-  </span>
+<div aria-label={title} role={role} class="flex max-w-40 flex-1 flex-col *:w-fit *:py-2">
+  <span class="mb-2 font-bold">{title}</span>
   <slot />
 </div>

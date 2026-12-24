@@ -1,14 +1,20 @@
-<div
-  class="marquee my-[-0.25em] inline-block h-[1.25em] overflow-hidden bg-inherit"
-  role="marquee"
->
-  <div
-    class="flex flex-col gap-4 whitespace-nowrap bg-inherit text-end"
-  >
-    <span class="gradient-text from-blue-400 to-blue-600 dark:from-blue-300 dark:to-blue-500">Software</span>
-    <span class="gradient-text from-rose-400 to-rose-600 dark:from-rose-300 dark:to-rose-500">Full-stack</span>
-    <span class="gradient-text from-teal-400 to-teal-600 dark:from-teal-300 dark:to-teal-500">Web</span>
-    <span class="gradient-text from-blue-400 to-blue-600 dark:from-blue-300 dark:to-blue-500" aria-hidden="true">Software</span>
+<div class="marquee my-[-0.25em] inline-block h-[1.25em] overflow-hidden bg-inherit" role="marquee">
+  <div class="flex flex-col gap-4 bg-inherit text-end whitespace-nowrap">
+    <span class="gradient-text from-blue-400 to-blue-600 dark:from-blue-300 dark:to-blue-500">
+      Software
+    </span>
+    <span class="gradient-text from-rose-400 to-rose-600 dark:from-rose-300 dark:to-rose-500">
+      Full-stack
+    </span>
+    <span class="gradient-text from-teal-400 to-teal-600 dark:from-teal-300 dark:to-teal-500">
+      Web
+    </span>
+    <span
+      class="gradient-text from-blue-400 to-blue-600 dark:from-blue-300 dark:to-blue-500"
+      aria-hidden="true"
+    >
+      Software
+    </span>
   </div>
 </div>
 
@@ -17,7 +23,8 @@
     --padding: 0.5rem;
     mask-image: linear-gradient(
       to top,
-      transparent 0px, black var(--padding),
+      transparent 0px,
+      black var(--padding),
       black calc(100% - var(--padding)),
       transparent 100%
     );

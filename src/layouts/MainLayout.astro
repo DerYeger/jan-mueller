@@ -14,15 +14,27 @@ export interface Props extends Partial<BaseHeadProps> {
   sublinks?: Link[]
 }
 
-const { title, description, image, sublinks, fitScreen = false, floatingHeader = true } = Astro.props as Props
+const {
+  title,
+  description,
+  image,
+  sublinks,
+  fitScreen = false,
+  floatingHeader = true,
+} = Astro.props as Props
 ---
 
 <!doctype html>
-<html lang="en" class={cn(fitScreen && 'overscroll-none h-dvh')}>
+<html lang="en" class={cn(fitScreen && 'h-dvh overscroll-none')}>
   <head>
     <BaseHead title={title} description={description} image={image} />
   </head>
-  <body class={cn('max-w-full overflow-x-hidden bg-body text-medium select-none', fitScreen ? 'h-full flex flex-col' : '')}>
+  <body
+    class={cn(
+      'max-w-full overflow-x-hidden bg-body text-medium select-none',
+      fitScreen ? 'flex h-full flex-col' : '',
+    )}
+  >
     <Header sublinks={sublinks} floating={floatingHeader} />
     <Main class={cn(fitScreen && 'grow', fitScreen ? '-mt-[90px]' : 'pt-6')}>
       <slot />

@@ -28,13 +28,11 @@ const awards: Award[] = [
 ---
 
 <CVList id="awards" title="Awards">
-  <ol aria-labelledby="awards" class="flex flex-col md:flex-row gap-16">
-    {
-      awards.map((entry) => (
-        <li class="flex-1">
-          <AwardEntry award={entry} />
-        </li>
-      ))
-    }
+  <ol aria-labelledby="awards" class="flex flex-col gap-16 md:flex-row">
+    {awards.map((entry) => (
+      <li class="flex-1">
+        <AwardEntry award={entry} />
+      </li>
+    ))}
   </ol>
 </CVList>

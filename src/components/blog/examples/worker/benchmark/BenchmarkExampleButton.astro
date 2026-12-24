@@ -11,9 +11,9 @@ interface Props {
 const { size, text, type = 'safe' } = Astro.props
 ---
 
-<ExampleButton id={`benchmark-${size}`} data-target='benchmark' type={type}
-  >{text}</ExampleButton
->
+<ExampleButton id={`benchmark-${size}`} data-target="benchmark" type={type}>
+  {text}
+</ExampleButton>
 <script is:inline define:vars={{ size }}>
   const button = document.getElementById(`benchmark-${size}`)
   button.addEventListener('click', () => {
